@@ -18,6 +18,7 @@ OpenTofu based management of my git repositories on Github, Gitlab and Codeberg.
 
 * [Usage](#usage)
 * [AWS IAM Role Integration](#aws-iam-role-integration)
+* [AWS account per repository](#aws-account-per-repository)
 * [SSH Key Generation](#ssh-key-generation)
 * [Shared Git Deploy Key](#shared-git-deploy-key)
 * [Existing repositories](#existing-repositories)
@@ -136,6 +137,44 @@ Available IAM features, all disabled by default:
   under `/projects/{repo_name}/*`
 * `enable_aws_cross_account_assume` - Allows assuming
   `{repo_name}-ProjectRole` in organization accounts
+
+## AWS account per repository
+
+The `repo` module can create an AWS account for a repository, in the Projects
+OU of the organization:
+
+```hcl
+module "repo-with-account" {
+  source      = "./modules/repos"
+  repo_name   = "my-project"
+  description = "Project with its own AWS account"
+
+  enable_aws_iam_role             = true
+  enable_aws_cross_account_assume = true
+  enable_aws_account              = true
+}
+```
+
+It creates:
+
+* the account, named after the repository and tagged
+  `ManagedBy: git-repo-mgmt`
+* `{repo_name}-ProjectRole` in the account, through the `ProjectRole`
+  StackSet in the management account
+* the GitHub Actions variables `AWS_ACCOUNT_ID` and `AWS_PROJECT_ROLE_ARN`
+
+The pipeline assumes `GitHubOIDC-{repo_name}-ResourceAccess` first, then
+`{repo_name}-ProjectRole` in the account.
+
+* `aws_account_parked = true` removes the ProjectRole and moves the account
+  to the Suspended OU, where all actions are denied.
+* Removing `enable_aws_account` removes the ProjectRole and closes the
+  account.
+
+The GitHub token needs write access to Actions variables.
+
+The management account side is in infra-aws-org, the role used for vending
+in infra-automation.
 
 ## SSH Key Generation
 
