@@ -6,15 +6,15 @@ terraform {
   required_providers {
     gitea = {
       source  = "go-gitea/gitea"
-      version = "0.7.0"
+      version = "0.8.1"
     }
     gitlab = {
       source  = "gitlabhq/gitlab"
-      version = "18.7.0"
+      version = "18.11.0"
     }
     github = {
       source  = "integrations/github"
-      version = "6.9.0"
+      version = "6.13.0"
     }
     sourcehut = {
       source  = "wombelix/sourcehut"
@@ -22,11 +22,11 @@ terraform {
     }
     aws = {
       source  = "hashicorp/aws"
-      version = "6.28.0"
+      version = "6.75.0"
     }
     tls = {
       source  = "hashicorp/tls"
-      version = "4.1.0"
+      version = "4.4.2"
     }
   }
 }
