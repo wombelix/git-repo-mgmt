@@ -32,7 +32,7 @@ terraform {
     }
     aws = {
       source  = "hashicorp/aws"
-      version = "6.28.0"
+      version = "6.75.0"
 
       # AWS_REGION, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY env vars
       # or GitHub OIDC role assumption
