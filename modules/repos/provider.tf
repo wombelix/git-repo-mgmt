@@ -7,7 +7,7 @@ terraform {
   required_providers {
     gitea = {
       source  = "go-gitea/gitea"
-      version = "0.7.0"
+      version = "0.8.1"
 
       # GITEA_BASE_URL env var
       # GITEA_TOKEN env var
