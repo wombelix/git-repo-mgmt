@@ -17,26 +17,26 @@ repos:
         -   id: check-json
         -   id: check-added-large-files
   -   repo: https://github.com/DavidAnson/markdownlint-cli2
-      rev: v0.23.2
+      rev: v0.25.0
       hooks:
         -   id: markdownlint-cli2-docker
             #exclude: CHANGELOG.md
   -   repo: https://github.com/fsfe/reuse-tool
-      rev: v6.2.0
+      rev: v6.3.0
       hooks:
         -   id: reuse
   -   repo: https://github.com/commitizen-tools/commitizen
-      rev: v4.11.0
+      rev: v4.20.1
       hooks:
         -   id: commitizen
   - repo: https://github.com/gitleaks/gitleaks
-    rev: v8.30.0
+    rev: v8.30.1
     hooks:
       - id: gitleaks
   # Project specific
   # OpenTofu
   - repo: https://github.com/tofuutils/pre-commit-opentofu
-    rev: v2.2.2
+    rev: v2.4.2
     hooks:
       - id: tofu_fmt
       - id: tofu_tflint
@@ -86,12 +86,12 @@ repos:
   #  rev: v25.12.1
   # GitHub Actions
   - repo: https://github.com/rhysd/actionlint
-    rev: v1.7.10
+    rev: v1.7.12
     hooks:
       - id: actionlint-docker
   # Renovate
   - repo: https://github.com/renovatebot/pre-commit-hooks
-    rev: 45.43.0
+    rev: 45.43.1
     hooks:
       - id: renovate-config-validator
         args: [--strict]
