@@ -14,7 +14,7 @@ terraform {
     }
     gitlab = {
       source  = "gitlabhq/gitlab"
-      version = "18.7.0"
+      version = "19.7.0"
 
       # GITLAB_TOKEN env var
     }
