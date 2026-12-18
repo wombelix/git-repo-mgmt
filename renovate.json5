@@ -1,0 +1,37 @@
+// SPDX-FileCopyrightText: 2026 Dominik Wombacher <dominik@wombacher.cc>
+//
+// SPDX-License-Identifier: CC0-1.0
+{
+  $schema: 'https://docs.renovatebot.com/renovate-schema.json',
+  // No automerge: a push to main runs tofu apply
+  extends: [
+    'config:recommended',
+    ':enablePreCommit',
+    'helpers:pinGitHubActionDigests',
+  ],
+  customManagers: [
+    {
+      // version input of the params2env action, must match its tag
+      customType: 'regex',
+      managerFilePatterns: ['/^\\.github/workflows/.+\\.ya?ml$/'],
+      matchStrings: [
+        'uses: wombelix/params2env@\\S+ # v\\S+\\s+with:\\s+version: "(?<currentValue>[^"]+)"',
+      ],
+      depNameTemplate: 'wombelix/params2env',
+      datasourceTemplate: 'github-releases',
+      extractVersionTemplate: '^v(?<version>.*)$',
+    },
+  ],
+  packageRules: [
+    {
+      // Own reusable workflows follow main
+      matchDepNames: ['wombelix/build-helper-scripts'],
+      pinDigests: false,
+    },
+    {
+      // Action pin and version input in one pull request
+      matchDepNames: ['wombelix/params2env'],
+      groupName: 'params2env',
+    },
+  ],
+}

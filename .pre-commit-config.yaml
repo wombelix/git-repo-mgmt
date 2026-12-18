@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2025 Dominik Wombacher <dominik@wombacher.cc>
+# SPDX-FileCopyrightText: 2025-2026 Dominik Wombacher <dominik@wombacher.cc>
 #
 # SPDX-License-Identifier: CC0-1.0
 
@@ -89,3 +89,9 @@ repos:
     rev: v1.7.10
     hooks:
       - id: actionlint-docker
+  # Renovate
+  - repo: https://github.com/renovatebot/pre-commit-hooks
+    rev: 45.43.0
+    hooks:
+      - id: renovate-config-validator
+        args: [--strict]
