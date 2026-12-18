@@ -49,7 +49,9 @@ jobs:
         run: tofu init -input=false
 
       - name: Install params2env
-        uses: wombelix/params2env@main
+        uses: wombelix/params2env@930f500a70562094073b398e916c4175e20913ff # v1.0.0
+        with:
+          version: "1.0.0"
 
       - name: Load secrets from SSM
         run: params2env read
