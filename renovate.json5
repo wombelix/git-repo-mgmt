@@ -24,6 +24,20 @@
   ],
   packageRules: [
     {
+      matchManagers: ['pre-commit'],
+      groupName: 'pre-commit hooks',
+    },
+    {
+      matchManagers: ['github-actions'],
+      groupName: 'github actions',
+    },
+    {
+      // One plan and apply for all provider updates
+      matchManagers: ['terraform'],
+      matchUpdateTypes: ['minor', 'patch'],
+      groupName: 'opentofu providers',
+    },
+    {
       // Own reusable workflows follow main
       matchDepNames: ['wombelix/build-helper-scripts'],
       pinDigests: false,
