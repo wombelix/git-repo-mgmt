@@ -25,6 +25,12 @@ resource "gitea_repository" "codeberg" {
   website            = var.website
   archived           = var.archived
   archive_on_destroy = false
+
+  lifecycle {
+    # Provider bug, perpetual diff on non-mirror repos, remove once a release contains
+    # https://gitea.com/gitea/terraform-provider-gitea/pulls/195
+    ignore_changes = [migration_mirror_interval]
+  }
 }
 
 # Gitlab.com mirror
