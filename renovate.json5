@@ -38,11 +38,6 @@
       groupName: 'opentofu providers',
     },
     {
-      // Own reusable workflows follow main
-      matchDepNames: ['wombelix/build-helper-scripts'],
-      pinDigests: false,
-    },
-    {
       // Action pin and version input in one pull request
       matchDepNames: ['wombelix/params2env'],
       groupName: 'params2env',
