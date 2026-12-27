@@ -167,7 +167,8 @@ The pipeline assumes `GitHubOIDC-{repo_name}-ResourceAccess` first, then
 `{repo_name}-ProjectRole` in the account.
 
 * `aws_account_parked = true` removes the ProjectRole and moves the account
-  to the Suspended OU, where all actions are denied.
+  to the Suspended OU, where all actions are denied. Stored data and KMS keys
+  keep costing money there. Delete them before you park the account.
 * Removing `enable_aws_account` removes the ProjectRole and closes the
   account.
 
